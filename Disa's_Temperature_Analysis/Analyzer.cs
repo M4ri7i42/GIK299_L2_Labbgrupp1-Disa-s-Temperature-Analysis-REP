@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -13,9 +14,9 @@ namespace Disa_s_Temperature_Analysis
 
         public List<int> fullmonthTemperatures { get; private set; } 
         = [31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
-            
 
-        
+
+
 
 
         public void DisplayList() // Method for displaying the temperature along with weekday and date 
@@ -61,15 +62,106 @@ namespace Disa_s_Temperature_Analysis
 
         }
 
-        public void WarmestDay()
+        public void WarmestDay() // Complete!
         {
-            Console.WriteLine($"The warmest day is {fullmonthWeekdays[0]} and the temperature is {fullmonthTemperatures[0]}");
+            int highestValue = 0;
+            string highestValue_weekDay = "";
+            int highestValue_date = 0;
+
+            Console.WriteLine($"highestValue: {highestValue}");
+
+            for (int i = 0; i < fullmonthTemperatures.Count; i++)
+            {
+
+                if (highestValue < fullmonthTemperatures[i])
+                {
+                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [HIT]");
+
+                    highestValue = fullmonthTemperatures[i];
+                    highestValue_weekDay = fullmonthWeekdays[i];
+                    highestValue_date = i +1; // + 1 because i starts at 0
+
+
+                }
+
+                else if (highestValue > fullmonthTemperatures[i])
+                {
+                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [MISS]");
+                }
+            }
+
+            string highestValue_date_String;
+
+            if (  (highestValue_date -1) < 10) // -1 because we increased its value by 1 before and just wants its value to be -1 in this specific calculation
+            {
+                highestValue_date_String = ($"{highestValue_date:D2}");
+
+                Console.WriteLine();
+                Console.WriteLine($"Warmest temperature: {highestValue}");
+                Console.WriteLine($"Highest value: {highestValue} was hit on a {highestValue_weekDay} on the {highestValue_date_String}/05-2026");
+            }
+
+            else if (highestValue_date > 9)
+            {
+                Console.WriteLine();
+                Console.WriteLine($"Warmest temperature: {highestValue}");
+                Console.WriteLine($"Highest value: {highestValue} was hit on a {highestValue_weekDay} on the {highestValue_date}/05-2026");
+            }
+
+
+
+
+
+
+
         }
 
-        public void ColdestestDay()
-        {
-            Console.WriteLine($"The coldest day is {fullmonthWeekdays[30]} and the temperature is {fullmonthTemperatures[30]}");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        public void ColdestestDay() // I took a break, I'll be back!
+        {            
+            int lowestValue = 0;
+            string lowestValue_weekDay = "";
+
+
+            for (int i = 0; i < fullmonthTemperatures.Count; i++)
+            {
+                //Console.WriteLine(fullmonthTemperatures[i]);
+
+                if (lowestValue > fullmonthTemperatures[i])
+                {
+                    lowestValue = fullmonthTemperatures[i]; // Keep track of what week day and date too!
+
+                    lowestValue_weekDay = fullmonthWeekdays[i];
+                    Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [HIT]");
+                }
+                
+                Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [MISS]");
+
+                
+            }
+
+            Console.WriteLine($"Lowest value: {lowestValue} was hit on a {lowestValue_weekDay}");
         }
+
+
+
+
 
         public override string ToString()
         {
