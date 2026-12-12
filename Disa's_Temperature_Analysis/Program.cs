@@ -92,6 +92,28 @@ while (playing)
         
         case "7":
             Console.Clear();
+
+
+            Console.WriteLine("Please give a maximum limit of allowed temperatures to be displayed: ");
+
+            int userMaxtempLimit_Input = 0;
+
+            while (!int.TryParse(Console.ReadLine(), out userMaxtempLimit_Input))
+            {
+                Console.Clear();
+                Console.WriteLine("[ERROR] Input was not an integer");
+                Console.WriteLine("Please give a maximum limit of allowed temperatures to be displayed: ");
+            }
+
+
+            analyzerTool.ExceedingValue(userMaxtempLimit_Input);
+
+            Console.WriteLine(); // Empty row
+
+            Console.Write("Press any button to continue:");
+            Console.ReadLine();
+            Console.Clear();
+
             break;
 
         case "8":
