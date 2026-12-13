@@ -84,8 +84,23 @@ while (playing)
 
         case "5":
             Console.Clear();
+
+            double median = Analyzer.Median(analyzerTool.fullmonthTemperatures);
+            Console.WriteLine("All the temperatures are: "); // Empty row
+            Console.WriteLine(); // Empty row
+
+            analyzerTool.ShowAllTemperatures();
+            Console.WriteLine(); // Empty row
+
+            Console.WriteLine($"Median temperature: {median}");
+
+            Console.WriteLine(); // Empty row
+
+            Console.Write("Press any button to continue:");
+            Console.ReadLine();
+            Console.Clear();
             break;
-        
+
         case "6":
             Console.Clear();
             break;
