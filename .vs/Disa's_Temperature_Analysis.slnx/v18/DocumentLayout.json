@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\mar14\\OneDrive - H\u00F6gskolan Dalarna\\H\u00F6gskolan dalarna Year 1\\OOP C#\\Disa\u0027s Temperature Analysis (LAB 2)\\Disa\u0027s_Temperature_Analysis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\users\\mar14\\onedrive - h\u00F6gskolan dalarna\\h\u00F6gskolan dalarna year 1\\oop c#\\disa\u0027s temperature analysis (lab 2)\\disa\u0027s_temperature_analysis\\disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|solutionrelative:disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\users\\mar14\\onedrive - h\u00F6gskolan dalarna\\h\u00F6gskolan dalarna year 1\\oop c#\\disa\u0027s temperature analysis (lab 2)\\disa\u0027s_temperature_analysis\\disa\u0027s_temperature_analysis\\analyzer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|solutionrelative:disa\u0027s_temperature_analysis\\analyzer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\users\\mar14\\onedrive - h\u00F6gskolan dalarna\\h\u00F6gskolan dalarna year 1\\oop c#\\disa\u0027s temperature analysis (lab 2)\\disa\u0027s_temperature_analysis\\disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|solutionrelative:disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,30 +18,29 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\mar14\\OneDrive - H\u00F6gskolan Dalarna\\H\u00F6gskolan dalarna Year 1\\OOP C#\\Disa\u0027s Temperature Analysis (LAB 2)\\Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis\\Program.cs",
               "RelativeDocumentMoniker": "Disa\u0027s_Temperature_Analysis\\Program.cs",
               "ToolTip": "C:\\Users\\mar14\\OneDrive - H\u00F6gskolan Dalarna\\H\u00F6gskolan dalarna Year 1\\OOP C#\\Disa\u0027s Temperature Analysis (LAB 2)\\Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis\\Program.cs",
               "RelativeToolTip": "Disa\u0027s_Temperature_Analysis\\Program.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T12:08:56.298Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-07T12:08:56.298Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Analyzer.cs",
               "DocumentMoniker": "C:\\Users\\mar14\\OneDrive - H\u00F6gskolan Dalarna\\H\u00F6gskolan dalarna Year 1\\OOP C#\\Disa\u0027s Temperature Analysis (LAB 2)\\Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
               "RelativeDocumentMoniker": "Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
               "ToolTip": "C:\\Users\\mar14\\OneDrive - H\u00F6gskolan Dalarna\\H\u00F6gskolan dalarna Year 1\\OOP C#\\Disa\u0027s Temperature Analysis (LAB 2)\\Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
               "RelativeToolTip": "Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
-              "ViewState": "AgIAALsAAAAAAAAAAAAqwN4AAAANAAAAAAAAAA==",
+              "ViewState": "AgIAADoBAAAAAAAAAADwvxEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T12:31:48.301Z",
               "EditorCaption": ""
