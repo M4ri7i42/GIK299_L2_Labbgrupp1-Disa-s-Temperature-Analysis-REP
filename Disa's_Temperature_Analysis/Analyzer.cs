@@ -12,11 +12,8 @@ namespace Disa_s_Temperature_Analysis
         public List<string> fullmonthWeekdays { get; private set; }
         = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",       "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",   "Monday", "Tuesday", "Wednesday"   ]; // 31 weekdays for the temperature in fullmonthTemperatures
 
-        public List<int> fullmonthTemperatures { get; private set; } 
-        = [31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, -19, 18, -17, 16, 15, 14, -13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
-
-
-
+        public List<int> fullmonthTemperatures { get; private set; }
+            = [31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, -19, 18, -17, 16, 15, 14, -13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 
 
         public void DisplayList() // Method for displaying the temperature along with weekday and date 
@@ -240,14 +237,106 @@ namespace Disa_s_Temperature_Analysis
             return ($"{fullmonthTemperatures}");
         }
 
+        public void DisplayTemperaturesAroundDay()
+        {
+            Console.WriteLine("Enter a day in May (1–31) to display the temperatures for that day, " +
+                              "the previous day, and the following day.");
+            int day;
+            //Denna loop är endast för att kontrollera input och be användaren att försöka igen om input != 1-31.
+            while (true)  
+            {
+                if (int.TryParse(Console.ReadLine(), out day) && day is > 0 and < 32)
+                {
+                    break; 
+                }
+                Console.WriteLine("Please enter a number between 1 and 31");
+            }
+            int index = day - 1; //Hade kunnat använda "day" bara men skapar denna för att lättare ha koll på index. 
+            if (day > 1) //Är day = 1 vill vi inte anropa metoden för att skriva ut värden, kontrollerar det här. 
+            {
+                DisplayDay(index - 1); //Anropar metod för att skriva ut värden för dagen innan. 
+            }
+            else
+            {
+                Console.WriteLine("There is no previous day in May");
+            }
+            
+            DisplayDay(index); //Anropar metod för att skriva ut värden för dagen som användaren angav. 
+            
+            if (day < 31) //Är day = 31 vill vi inte anropa metoden för att skriva ut värden, kontrollerar det här. 
+            {
+                DisplayDay(index +1); //Anropar metod för att skriva ut värden för dagen efter. 
+            }
+            else
+            {
+                Console.WriteLine("There is no following day in May");
+            }
+        }
 
+        private void DisplayDay(int index) //Denna metod är bara till för att skriva ut värden för metod 8.  
+        {
+            //Skapar dessa variabler för att WriteLine raden ska bli kortare. 
+            int temperature = fullmonthTemperatures[index];
+            string weekday = fullmonthWeekdays[index];
+            
+            Console.WriteLine($"Date: {index + 1}-05-2026, Temperature: {temperature}°C Weekday: {weekday}");
+        }
 
+        public void DisplayMostCommonTemperatures()
+        {
+            //Skapar en tom lista som kan spara ner temperatur värden när vi matchar en temperatur med en annan. 
+            List<int> mostCommonTemp = [];
+            int highestCount = 0; //Denna variabel sparar ner hur många gånger den inre for loopen matchar värden. 
+            
+            //2st loopar som går igenom listan "fullmonthTemperatures". Den inre loopen jämför värden 961 gånger. 
+            for (int i = 0; i < fullmonthTemperatures.Count; i++) 
+            {
+                int currentTemperature = fullmonthTemperatures[i];
+                int tempMatch = 0;
+                /*Här sätter vi värdet på variabeln currentTemperature till värdet i "fullmonthTemperatures[i]".
+                Därefter kontrollerar vi om detta värdet finns på flera ställen i listan "fullmonthTemperatures".*/
+                for (int j = 0; j < fullmonthTemperatures.Count; j++)
+                {
+                    if (currentTemperature == fullmonthTemperatures[j])
+                    {
+                        tempMatch++;
+                    }
+                }
+                //Uppdaterar highestCount variabeln med antal matchningar den inre loopen hittade. 
+                if (tempMatch > highestCount) 
+                {
+                    highestCount = tempMatch;
+                    
+                    /*Rensar listan om den inre loopen lyckade matcha flera värden än vad den hade gjort innan.
+                    Hittar vi ett nytt högsta värde spelar tidigare värden ingen roll.*/
+                    mostCommonTemp.Clear(); 
+                }
+                //Lägger bara till temperatur värdet i listan om det inte redan finns ett likadant värde där. 
+                if (tempMatch == highestCount && !mostCommonTemp.Contains(currentTemperature))
+                {
+                    mostCommonTemp.Add(currentTemperature);
+                }
+            }
 
-
-        
-
-
-
-
+            if (highestCount == 1) //Är högsta värdet 1 finns det inga matchade värden. 
+            {
+                Console.WriteLine("No temperature occurred more than once in May"); 
+            }
+            //Är highestCount > 1 men bara ett värde finns i listan skriver vi ut det här. 
+            else if (mostCommonTemp.Count == 1)
+            {
+                Console.WriteLine($"The most common temperature in May was {mostCommonTemp[0]}°C, " +
+                                  $"and is occurred {highestCount} times"); 
+            }
+            //Är highestCount > 1 och det finns flera värden i listan skriver vi ut dem här. 
+            else if (mostCommonTemp.Count > 1)
+            {
+                string temperatures = string.Join("°C, ", mostCommonTemp) + "°C";
+                
+                Console.WriteLine($"The most common temperatures in May were {temperatures}, " +
+                                  $"each occurring {highestCount} times.");
+            };
+            
+        }
     }
 }

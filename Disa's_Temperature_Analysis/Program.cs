@@ -25,7 +25,7 @@ while (playing)
     Console.WriteLine("(Display the median value of the month) [5]");
     Console.WriteLine("(Display the warmest to coldest day chronologically) [6]");
     Console.WriteLine("(Display the days exceeding a given temperature) [7]");
-    Console.WriteLine("(Display the temperature for a given date and two days around it) [8]"); // Where gonna have to make a list with dates for this!
+    Console.WriteLine("(Display the temperature for a given date and two days around it) [8]"); // Where gonna have to make a list with dates for this! (I made it without, 
     Console.WriteLine("(Display the most common temperature of the month) [9]");
     Console.WriteLine("(Exit application) [10]");
     
@@ -117,10 +117,22 @@ while (playing)
             break;
 
         case "8":
+            analyzerTool.DisplayTemperaturesAroundDay();
+            
+            Console.WriteLine(); // Empty row
+
+            Console.Write("Press any button to continue:");
+            Console.ReadLine();
             Console.Clear();
             break;
         
         case "9":
+            analyzerTool.DisplayMostCommonTemperatures();
+            
+            Console.WriteLine(); // Empty row
+
+            Console.Write("Press any button to continue:");
+            Console.ReadLine();
             Console.Clear();
             break;
                 
