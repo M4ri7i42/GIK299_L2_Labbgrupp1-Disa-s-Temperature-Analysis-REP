@@ -36,7 +36,7 @@ namespace Disa_s_Temperature_Analysis
             }
         }
 
-        public void MiddleTemperature()
+        public void MiddleTemperature() //We are dividing integers with each other here, will not display accurate result.
         {
             int allTemperaturescombined = 0; // Starting value for the values of all temperatures combined. (Starts at 0)
             int divisionOfallNumbers = fullmonthTemperatures.Count; // Keeps track of how many items are in the list (Right now 31) --> Will be used for calculating the middle value further down below
@@ -60,7 +60,7 @@ namespace Disa_s_Temperature_Analysis
 
         }
 
-        public void WarmestDay() // Complete!
+        public void WarmestDay() // Complete! //What if we have several days with the same highest temperature? 
         {
             int highestValue = 0;
             string highestValue_weekDay = "";
@@ -88,7 +88,7 @@ namespace Disa_s_Temperature_Analysis
                 }
             }
 
-            string highestValue_date_String;
+            string highestValue_date_String; 
 
             if (  (highestValue_date -1) < 10) // -1 because we increased its value by 1 before and just wants its value to be -1 in this specific calculation
             {
@@ -152,7 +152,7 @@ namespace Disa_s_Temperature_Analysis
 
 
 
-        public static double Median(List<int> fullmonthTemperatures)
+        public static double Median(List<int> fullmonthTemperatures) //Uses LINQ 
         {
             var sorted = fullmonthTemperatures.OrderBy(n => n).ToList();
 
@@ -167,6 +167,46 @@ namespace Disa_s_Temperature_Analysis
         public void ShowAllTemperatures()
         {
             Console.WriteLine(string.Join(", ", fullmonthTemperatures));
+        }
+
+        public void Median2() //Not is use, calculates median temperature if called. 
+        {
+            List<int> sortedList = SortTemperatures();
+            float value; 
+            if (sortedList.Count % 2 == 0)
+            {
+                value = (sortedList[sortedList.Count / 2 - 1] + sortedList[sortedList.Count / 2]) / 2.0f; 
+            }
+            else
+            {
+                value = sortedList[sortedList.Count / 2 ]; 
+            }
+            Console.WriteLine($"Median temperature: {value}°C");
+        }
+
+        
+        private List<int> SortTemperatures() //Creates a sorted list and returns said list if called. 
+        {
+            List <int> sortedList = [];
+            sortedList.Insert(0, fullmonthTemperatures[0]);
+            
+            for (int i = 1; i < fullmonthTemperatures.Count; i++)
+            {
+                for (int j = 0; j < sortedList.Count; j++)
+                {
+                    if (fullmonthTemperatures[i] <= sortedList[j])
+                    {
+                        sortedList.Insert(j, fullmonthTemperatures[i]);
+                        break; 
+                    }
+                    else if (j == sortedList.Count - 1)
+                    {
+                        sortedList.Insert(j + 1, fullmonthTemperatures[i]);
+                        break; 
+                    }
+                }
+            }
+            return sortedList;
         }
 
 
@@ -342,7 +382,7 @@ namespace Disa_s_Temperature_Analysis
             else if (mostCommonTemp.Count == 1)
             {
                 Console.WriteLine($"The most common temperature in May was {mostCommonTemp[0]}°C, " +
-                                  $"and is occurred {highestCount} times"); 
+                                  $"and it occurred {highestCount} times"); 
             }
             //Är highestCount > 1 och det finns flera värden i listan skriver vi ut dem här. 
             else if (mostCommonTemp.Count > 1)
