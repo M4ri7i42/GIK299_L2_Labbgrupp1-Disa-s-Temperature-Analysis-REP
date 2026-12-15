@@ -41,7 +41,7 @@ while (playing)
 
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue: ");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
 
             Console.Clear();
@@ -54,7 +54,7 @@ while (playing)
 
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
@@ -65,7 +65,7 @@ while (playing)
 
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
@@ -77,7 +77,7 @@ while (playing)
 
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
@@ -87,24 +87,31 @@ while (playing)
 
             double median = Analyzer.Median(analyzerTool.fullmonthTemperatures);
             Console.WriteLine("All the temperatures are: "); // Empty row
-            Console.WriteLine(); // Empty row
+            Console.WriteLine(); 
 
             analyzerTool.ShowAllTemperatures();
-            Console.WriteLine(); // Empty row
+            Console.WriteLine();
 
             Console.WriteLine($"Median temperature: {median}");
 
-            Console.WriteLine(); // Empty row
+            Console.WriteLine();
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
 
         case "6":
             Console.Clear();
+            Console.WriteLine("Temperaturea in cheonological order: ");
+            Console.WriteLine(); 
+            analyzerTool.ChronologicalOrder();
+            Console.WriteLine();
+            Console.Write("Press enter to continue: ");
+            Console.ReadLine();
+            Console.Clear();
             break;
-        
+
         case "7":
             Console.Clear();
 
@@ -125,18 +132,19 @@ while (playing)
 
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
 
             break;
 
         case "8":
+            Console.Clear();
             analyzerTool.DisplayTemperaturesAroundDay();
             
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
@@ -146,7 +154,7 @@ while (playing)
             
             Console.WriteLine(); // Empty row
 
-            Console.Write("Press any button to continue:");
+            Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;

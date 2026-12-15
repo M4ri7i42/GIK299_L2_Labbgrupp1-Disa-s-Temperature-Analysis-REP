@@ -44,3 +44,20 @@ C:\Users\mhmdh\Documents\Gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0
 C:\Users\mhmdh\Documents\Gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.genruntimeconfig.cache
 C:\Users\mhmdh\Documents\Gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\ref\Disa's_Temperature_Analysis.dll
 C:\Users\mhmdh\Documents\Gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_T.E93D4FF7.Up2Date
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.exe
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.deps.json
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.runtimeconfig.json
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.runtimeconfig.dev.json
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.dll
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\bin\Debug\net10.0\Disa's_Temperature_Analysis.pdb
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.GeneratedMSBuildEditorConfig.editorconfig
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.AssemblyInfoInputs.cache
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.AssemblyInfo.cs
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.csproj.CoreCompileInputs.cache
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.sourcelink.json
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.dll
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\refint\Disa's_Temperature_Analysis.dll
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.pdb
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_Temperature_Analysis.genruntimeconfig.cache
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\ref\Disa's_Temperature_Analysis.dll
+C:\highschool projects\gik299\l2\Disa's_Temperature_Analysis\obj\Debug\net10.0\Disa's_T.E93D4FF7.Up2Date

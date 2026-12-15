@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Disa\'s_Temperature_Analysis")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03f00268e6a1bab322e8e3b000874b22f51439ba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5154223e42a021523511ff83963ef0fe69c1d551")]
 [assembly: System.Reflection.AssemblyProductAttribute("Disa\'s_Temperature_Analysis")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Disa\'s_Temperature_Analysis")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,13 +1,13 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\mhmdh\\Documents\\Gik299\\l2\\",
+  "WorkspaceRootPath": "C:\\highschool projects\\gik299\\l2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\users\\mhmdh\\documents\\gik299\\l2\\disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\highschool projects\\gik299\\l2\\disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|solutionrelative:disa\u0027s_temperature_analysis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\users\\mhmdh\\documents\\gik299\\l2\\disa\u0027s_temperature_analysis\\analyzer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|c:\\highschool projects\\gik299\\l2\\disa\u0027s_temperature_analysis\\analyzer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CC40072C-E28F-1F0C-3F47-E2BE6F38E286}|Disa\u0027s_Temperature_Analysis\\Disa\u0027s_Temperature_Analysis.csproj|solutionrelative:disa\u0027s_temperature_analysis\\analyzer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -24,27 +24,29 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\mhmdh\\Documents\\Gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Program.cs",
+              "DocumentMoniker": "C:\\highschool projects\\gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Program.cs",
               "RelativeDocumentMoniker": "Disa\u0027s_Temperature_Analysis\\Program.cs",
-              "ToolTip": "C:\\Users\\mhmdh\\Documents\\Gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Program.cs",
+              "ToolTip": "C:\\highschool projects\\gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Program.cs",
               "RelativeToolTip": "Disa\u0027s_Temperature_Analysis\\Program.cs",
-              "ViewState": "AgIAAEoAAAAAAAAAAAAAwFoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAwIUAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T12:08:56.298Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Analyzer.cs",
-              "DocumentMoniker": "C:\\Users\\mhmdh\\Documents\\Gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
+              "DocumentMoniker": "C:\\highschool projects\\gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
               "RelativeDocumentMoniker": "Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
-              "ToolTip": "C:\\Users\\mhmdh\\Documents\\Gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
+              "ToolTip": "C:\\highschool projects\\gik299\\l2\\Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
               "RelativeToolTip": "Disa\u0027s_Temperature_Analysis\\Analyzer.cs",
-              "ViewState": "AgIAAJoAAAAAAAAAAAAxwKgAAABIAAAAAAAAAA==",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAAwKMAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T12:31:48.301Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

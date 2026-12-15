@@ -184,6 +184,17 @@ namespace Disa_s_Temperature_Analysis
             Console.WriteLine($"Median temperature: {value}°C");
         }
 
+        public void ChronologicalOrder()
+        {
+            fullmonthTemperatures.Sort();
+
+            for(int i = 0; i < fullmonthTemperatures.Count; i++)
+            {
+                Console.WriteLine(); 
+                Console.WriteLine($"{fullmonthTemperatures[i]}°C");
+            }
+        }
+
         
         private List<int> SortTemperatures() //Creates a sorted list and returns said list if called. 
         {
