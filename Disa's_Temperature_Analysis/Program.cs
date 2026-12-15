@@ -50,7 +50,7 @@ while (playing)
         
         case "2":
             Console.Clear();
-            analyzerTool.MiddleTemperature();
+            analyzerTool.AverageTemperature();
 
             Console.WriteLine(); // Empty row
 
@@ -72,7 +72,7 @@ while (playing)
 
         case "4":
             Console.Clear();
-            analyzerTool.ColdestestDay();
+            analyzerTool.ColdestDay();
 
 
             Console.WriteLine(); // Empty row
@@ -84,16 +84,7 @@ while (playing)
 
         case "5":
             Console.Clear();
-
-            double median = Analyzer.Median(analyzerTool.fullmonthTemperatures);
-            Console.WriteLine("All the temperatures are: "); // Empty row
-            Console.WriteLine(); 
-
-            analyzerTool.ShowAllTemperatures();
-            Console.WriteLine();
-
-            Console.WriteLine($"Median temperature: {median}");
-
+            analyzerTool.CalculateMedianValue(); 
             Console.WriteLine();
 
             Console.Write("Press enter to continue: ");

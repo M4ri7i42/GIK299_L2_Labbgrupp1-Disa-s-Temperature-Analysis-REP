@@ -10,144 +10,123 @@ namespace Disa_s_Temperature_Analysis
     internal class Analyzer
     {
 
-        public List<string> fullmonthWeekdays { get; private set; }
-        = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",       "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",   "Monday", "Tuesday", "Wednesday"   ]; // 31 weekdays for the temperature in fullmonthTemperatures
+        public List<string> FullMonthWeekdays { get; private set; }
+        = 
+        [
+            "Friday", "Saturday", "Sunday",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        ]; // 31 weekdays for the temperature in fullMonthTemperatures
 
-        public List<int> fullmonthTemperatures { get; private set; }
-            = [31, 1, 29, 28, -1, 26, 25, 24, 23, 22, 21, 20, -19, 18, -17, 16, 15, 14, -13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 30];
+        public List<int> FullMonthTemperatures { get; private set; }
+            = [31, 1, 29, 31, -1, 26, 25, 24, 23, 22, 21, 20, -19, 18,
+                -17, 16, 15, 14, -13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 30];
 
 
         public void DisplayList() // Method for displaying the temperature along with weekday and date 
         {
 
-            for (int i = 0; i < fullmonthTemperatures.Count && i < fullmonthWeekdays.Count; i++)
+            for (int i = 0; i < FullMonthTemperatures.Count && i < FullMonthWeekdays.Count; i++)
             {
-
-                Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} [{fullmonthWeekdays[i]}] [{i + 1}/05-2026]");
+                Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} [{FullMonthWeekdays[i]}] [{i + 1}/05-2026]");
             }
         }
 
         public void ReverseDisplayList() // Displays list but in reverse
         {
-            for (int i = fullmonthTemperatures.Count - 1; i >= 0; i--)
+            for (int i = FullMonthTemperatures.Count - 1; i >= 0; i--)
             {
-
-                Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} [{fullmonthWeekdays[i]}] [{i + 1}/05-2026]");
+                Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} [{FullMonthWeekdays[i]}] [{i + 1}/05-2026]");
             }
         }
 
-        public void MiddleTemperature() //We are dividing integers with each other here, will not display accurate result.
+        public void AverageTemperature() 
         {
             int allTemperaturescombined = 0; // Starting value for the values of all temperatures combined. (Starts at 0)
-            int divisionOfallNumbers = fullmonthTemperatures.Count; // Keeps track of how many items are in the list (Right now 31) --> Will be used for calculating the middle value further down below
-            int result = 0; // The variable where we will store the final value after the calculation of middle value
+            double divisionOfallNumbers = FullMonthTemperatures.Count; // Keeps track of how many items are in the list (Right now 31) --> Will be used for calculating the average temperature value further down below
+            double result = 0; // The variable where we will store the final value after the calculation of average temperature value
 
             
 
-            for (int i = 0; i < fullmonthTemperatures.Count; i++) // For every value in list labeled fullmonthTemperatures....
+            for (int i = 0; i < FullMonthTemperatures.Count; i++) // For every value in list labeled fullmonthTemperatures....
             {
                 Console.WriteLine($"Combine: {allTemperaturescombined}"); // Print out its current value (starts at 0)
                 
-                Console.WriteLine($"Combine + new value = {allTemperaturescombined} + {fullmonthTemperatures[i]}"); // Show its current value and what it's gonna be added with next (Next value from the list)
+                Console.WriteLine($"Combine + new value = {allTemperaturescombined} + {FullMonthTemperatures[i]}"); // Show its current value and what it's gonna be added with next (Next value from the list)
                 
-                allTemperaturescombined += fullmonthTemperatures[i]; // Adding the new value onto the variable
+                allTemperaturescombined += FullMonthTemperatures[i]; // Adding the new value onto the variable
                 
                 Console.WriteLine($"Combine = {allTemperaturescombined}"); // Printing out the new value
             }
 
             result = (allTemperaturescombined / (divisionOfallNumbers)); // When all values in the list have been added, divide them by the number of items that was in that list. (Right now, 31)
-            Console.WriteLine($"Middle Temperature: {result}"); // Printing out the middle temperature
+            Console.WriteLine($"Middle Temperature: {result:F2}"); // Printing out the average temperature
 
         }
 
-        public void WarmestDay() // Complete! //What if we have several days with the same highest temperature? 
+        public void WarmestDay() // Complete! 
         {
-            int highestValue = 0;
-            string highestValue_weekDay = "";
-            int highestValue_date = 0;
+            int highestValue = FullMonthTemperatures[0];
 
             Console.WriteLine($"highestValue: {highestValue}");
 
-            for (int i = 0; i < fullmonthTemperatures.Count; i++)
+            for (int i = 1; i < FullMonthTemperatures.Count; i++)
             {
 
-                if (highestValue < fullmonthTemperatures[i])
+                if (highestValue < FullMonthTemperatures[i])
                 {
-                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [HIT]");
+                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {FullMonthTemperatures[i]} [HIT]");
 
-                    highestValue = fullmonthTemperatures[i];
-                    highestValue_weekDay = fullmonthWeekdays[i];
-                    highestValue_date = i +1; // + 1 because i starts at 0
-
+                    highestValue = FullMonthTemperatures[i];
 
                 }
-
-                else if (highestValue > fullmonthTemperatures[i])
+                else if (highestValue > FullMonthTemperatures[i])
                 {
-                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [MISS]");
+                    Console.WriteLine($"highestValue: {highestValue} fullmonthTemperatures[i]: {FullMonthTemperatures[i]} [MISS]");
                 }
             }
-
-            string highestValue_date_String; 
-
-            if (  (highestValue_date -1) < 10) // -1 because we increased its value by 1 before and just wants its value to be -1 in this specific calculation
+            Console.WriteLine();
+            Console.WriteLine($"Warmest temperature: {highestValue}°C");
+            Console.Write($"Warmest days: ");
+            for (int j = 0; j < FullMonthTemperatures.Count; j++)
             {
-                highestValue_date_String = ($"{highestValue_date:D2}");
-
-                Console.WriteLine();
-                Console.WriteLine($"Warmest temperature: {highestValue}");
-                Console.WriteLine($"Highest value: {highestValue} was hit on a {highestValue_weekDay} on the {highestValue_date_String}/05-2026");
-            }
-
-            else if (highestValue_date > 9)
-            {
-                Console.WriteLine();
-                Console.WriteLine($"Warmest temperature: {highestValue}");
-                Console.WriteLine($"Highest value: {highestValue} was hit on a {highestValue_weekDay} on the {highestValue_date}/05-2026");
+                if (highestValue == FullMonthTemperatures[j])
+                {
+                    Console.Write($"{FullMonthWeekdays[j]} {j + 1:D2}/05-2026 ");
+                }
             }
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        public void ColdestestDay() // I took a break, I'll be back!
+        
+        public void ColdestDay() // Complete! 
         {            
-            int lowestValue = 0;
-            string lowestValue_weekDay = "";
-
-
-            for (int i = 0; i < fullmonthTemperatures.Count; i++)
+            int lowestValue = FullMonthTemperatures[0];
+            
+            for (int i = 1; i < FullMonthTemperatures.Count; i++)
             {
                 //Console.WriteLine(fullmonthTemperatures[i]);
 
-                if (lowestValue > fullmonthTemperatures[i])
+                if (lowestValue > FullMonthTemperatures[i])
                 {
-                    lowestValue = fullmonthTemperatures[i]; // Keep track of what week day and date too!
-
-                    lowestValue_weekDay = fullmonthWeekdays[i];
-                    Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [HIT]");
+                    lowestValue = FullMonthTemperatures[i]; // Keep track of what week day and date too!
+                    
+                    Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {FullMonthTemperatures[i]} [HIT]");
                 }
                 
-                Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {fullmonthTemperatures[i]} [MISS]");
-
+                Console.WriteLine($"lowestValue: {lowestValue} fullmonthTemperatures[i]: {FullMonthTemperatures[i]} [MISS]");
                 
             }
-
-            Console.WriteLine($"Lowest value: {lowestValue} was hit on a {lowestValue_weekDay}");
+            Console.WriteLine();
+            Console.WriteLine($"Coldest temperature: {lowestValue}°C");
+            Console.Write($"Coldest days: ");
+            for (int j = 0; j < FullMonthTemperatures.Count; j++)
+            {
+                if (lowestValue == FullMonthTemperatures[j])
+                {
+                    Console.Write($"{FullMonthWeekdays[j]} {j + 1:D2}/05-2026 ");
+                }
+            }
         }
 
 
@@ -166,10 +145,10 @@ namespace Disa_s_Temperature_Analysis
 
         public void ShowAllTemperatures()
         {
-            Console.WriteLine(string.Join(", ", fullmonthTemperatures));
+            Console.WriteLine(string.Join(", ", FullMonthTemperatures));
         }
 
-        public void Median2() //Not is use, calculates median temperature if called. 
+        public void CalculateMedianValue()  
         {
             List<int> sortedList = SortTemperatures();
             float value; 
@@ -186,12 +165,12 @@ namespace Disa_s_Temperature_Analysis
 
         public void ChronologicalOrder()
         {
-            fullmonthTemperatures.Sort();
+            FullMonthTemperatures.Sort();
 
-            for(int i = 0; i < fullmonthTemperatures.Count; i++)
+            for(int i = 0; i < FullMonthTemperatures.Count; i++)
             {
                 Console.WriteLine(); 
-                Console.WriteLine($"{fullmonthTemperatures[i]}°C");
+                Console.WriteLine($"{FullMonthTemperatures[i]}°C");
             }
         }
 
@@ -199,20 +178,20 @@ namespace Disa_s_Temperature_Analysis
         private List<int> SortTemperatures() //Creates a sorted list and returns said list if called. 
         {
             List <int> sortedList = [];
-            sortedList.Insert(0, fullmonthTemperatures[0]);
+            sortedList.Insert(0, FullMonthTemperatures[0]);
             
-            for (int i = 1; i < fullmonthTemperatures.Count; i++)
+            for (int i = 1; i < FullMonthTemperatures.Count; i++)
             {
                 for (int j = 0; j < sortedList.Count; j++)
                 {
-                    if (fullmonthTemperatures[i] <= sortedList[j])
+                    if (FullMonthTemperatures[i] <= sortedList[j])
                     {
-                        sortedList.Insert(j, fullmonthTemperatures[i]);
+                        sortedList.Insert(j, FullMonthTemperatures[i]);
                         break; 
                     }
                     else if (j == sortedList.Count - 1)
                     {
-                        sortedList.Insert(j + 1, fullmonthTemperatures[i]);
+                        sortedList.Insert(j + 1, FullMonthTemperatures[i]);
                         break; 
                     }
                 }
@@ -220,25 +199,21 @@ namespace Disa_s_Temperature_Analysis
             return sortedList;
         }
 
-
-
-
-
-
+        
 
         public void ExceedingValue(int temperatureLimit)
         {
             int valueFoundCounter = 0;
 
 
-            for (int i = 0; i < fullmonthTemperatures.Count; i++)
+            for (int i = 0; i < FullMonthTemperatures.Count; i++)
             {
 
                 int date_within_given_limit = 0;
                 string date_within_given_limit_String;
 
 
-                if (temperatureLimit < 0 && temperatureLimit > fullmonthTemperatures[i])
+                if (temperatureLimit < 0 && temperatureLimit > FullMonthTemperatures[i])
                 {
                     date_within_given_limit = i + 1; // + 1 because index starts at 0
 
@@ -246,22 +221,20 @@ namespace Disa_s_Temperature_Analysis
                     {
                         valueFoundCounter++;
                         date_within_given_limit_String = ($"{date_within_given_limit:D2}");
-                        Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} Weekday: {fullmonthWeekdays[i]} Date: {date_within_given_limit_String + 1}/05-2026");
+                        Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} Weekday: {FullMonthWeekdays[i]} Date: {date_within_given_limit_String + 1}/05-2026");
                     }
 
                     else if (date_within_given_limit > -9)
                     {
                         valueFoundCounter++;
-                        Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} Weekday: {fullmonthWeekdays[i]} Date: {date_within_given_limit + 1}/05-2026");
+                        Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} Weekday: {FullMonthWeekdays[i]} Date: {date_within_given_limit + 1}/05-2026");
                     }
-
-
-
+                    
                 }
 
 
 
-                else if (temperatureLimit > 0 && temperatureLimit < fullmonthTemperatures[i])
+                else if (temperatureLimit > 0 && temperatureLimit < FullMonthTemperatures[i])
                 {
                     date_within_given_limit = i + 1;
 
@@ -269,13 +242,13 @@ namespace Disa_s_Temperature_Analysis
                     {
                         valueFoundCounter++;
                         date_within_given_limit_String = ($"{date_within_given_limit:D2}");
-                        Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} Weekday: {fullmonthWeekdays[i]} Date: {date_within_given_limit_String}/05-2026");
+                        Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} Weekday: {FullMonthWeekdays[i]} Date: {date_within_given_limit_String}/05-2026");
                     }
 
                     else if (date_within_given_limit > 9)
                     {
                         valueFoundCounter++;
-                        Console.WriteLine($"Temperature: {fullmonthTemperatures[i]} Weekday: {fullmonthWeekdays[i]} Date: {date_within_given_limit}/05-2026");
+                        Console.WriteLine($"Temperature: {FullMonthTemperatures[i]} Weekday: {FullMonthWeekdays[i]} Date: {date_within_given_limit}/05-2026");
                     }
                 }
             }
@@ -286,22 +259,13 @@ namespace Disa_s_Temperature_Analysis
                 Console.WriteLine("Nothing was found within those limits");
             }
         }
-
-
-
-
-
-
-
-
-
-
+        
 
 
         public override string ToString()
         {
 
-            return ($"{fullmonthTemperatures}");
+            return ($"{FullMonthTemperatures}");
         }
 
         public void DisplayTemperaturesAroundDay()
@@ -343,10 +307,10 @@ namespace Disa_s_Temperature_Analysis
         private void DisplayDay(int index) //Denna metod är bara till för att skriva ut värden för metod 8.  
         {
             //Skapar dessa variabler för att WriteLine raden ska bli kortare. 
-            int temperature = fullmonthTemperatures[index];
-            string weekday = fullmonthWeekdays[index];
+            int temperature = FullMonthTemperatures[index];
+            string weekday = FullMonthWeekdays[index];
             
-            Console.WriteLine($"Date: {index + 1}-05-2026, Temperature: {temperature}°C Weekday: {weekday}");
+            Console.WriteLine($"Date: {index + 1}/05-2026, Temperature: {temperature}°C Weekday: {weekday}");
         }
 
         public void DisplayMostCommonTemperatures()
@@ -356,15 +320,15 @@ namespace Disa_s_Temperature_Analysis
             int highestCount = 0; //Denna variabel sparar ner hur många gånger den inre for loopen matchar värden. 
             
             //2st loopar som går igenom listan "fullmonthTemperatures". Den inre loopen jämför värden 961 gånger. 
-            for (int i = 0; i < fullmonthTemperatures.Count; i++) 
+            for (int i = 0; i < FullMonthTemperatures.Count; i++) 
             {
-                int currentTemperature = fullmonthTemperatures[i];
+                int currentTemperature = FullMonthTemperatures[i];
                 int tempMatch = 0;
                 /*Här sätter vi värdet på variabeln currentTemperature till värdet i "fullmonthTemperatures[i]".
                 Därefter kontrollerar vi om detta värdet finns på flera ställen i listan "fullmonthTemperatures".*/
-                for (int j = 0; j < fullmonthTemperatures.Count; j++)
+                for (int j = 0; j < FullMonthTemperatures.Count; j++)
                 {
-                    if (currentTemperature == fullmonthTemperatures[j])
+                    if (currentTemperature == FullMonthTemperatures[j])
                     {
                         tempMatch++;
                     }
