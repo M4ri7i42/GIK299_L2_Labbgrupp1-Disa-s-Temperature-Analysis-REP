@@ -46,10 +46,8 @@ namespace Disa_s_Temperature_Analysis
         {
             int allTemperaturescombined = 0; // Starting value for the values of all temperatures combined. (Starts at 0)
             double divisionOfallNumbers = FullMonthTemperatures.Count; // Keeps track of how many items are in the list (Right now 31) --> Will be used for calculating the average temperature value further down below
-            double result = 0; // The variable where we will store the final value after the calculation of average temperature value
-
+            double result; // The variable where we will store the final value after the calculation of average temperature value
             
-
             for (int i = 0; i < FullMonthTemperatures.Count; i++) // For every value in list labeled fullmonthTemperatures....
             {
                 Console.WriteLine($"Combine: {allTemperaturescombined}"); // Print out its current value (starts at 0)
@@ -150,17 +148,18 @@ namespace Disa_s_Temperature_Analysis
 
         public void CalculateMedianValue()  
         {
-            List<int> sortedList = SortTemperatures();
+            List<int> sortedList = SortTemperatures2();
             float value; 
             if (sortedList.Count % 2 == 0)
             {
-                value = (sortedList[sortedList.Count / 2 - 1] + sortedList[sortedList.Count / 2]) / 2.0f; 
+                value = (FullMonthTemperatures[sortedList[sortedList.Count / 2 - 1]] + 
+                         FullMonthTemperatures[sortedList[sortedList.Count /2]]) / 2.0f; 
             }
             else
             {
-                value = sortedList[sortedList.Count / 2 ]; 
+                value = FullMonthTemperatures[sortedList[sortedList.Count / 2 ]];
             }
-            Console.WriteLine($"Median temperature: {value}°C");
+            Console.WriteLine($"Median temperature: {value:f2}°C");
         }
 
         public void ChronologicalOrder()
@@ -174,8 +173,8 @@ namespace Disa_s_Temperature_Analysis
             }
         }
 
-        
-        private List<int> SortTemperatures() //Creates a sorted list and returns said list if called. 
+        //We can use this method if it is easier to understand. 
+        /*private List<int> SortTemperatures() //Creates a sorted list of temperatures and returns that list if called. 
         {
             List <int> sortedList = [];
             sortedList.Insert(0, FullMonthTemperatures[0]);
@@ -197,9 +196,71 @@ namespace Disa_s_Temperature_Analysis
                 }
             }
             return sortedList;
+        }*/ 
+        
+        private List<int> SortTemperatures2() //Creates and returns a list of indices sorted by temperature in ascending order.
+        {
+            List <int> sortedList = [];
+            sortedList.Insert(0, 0);
+            
+            for (int i = 1; i < FullMonthTemperatures.Count; i++)
+            {
+                for (int j = 0; j < sortedList.Count; j++)
+                {
+                    if (FullMonthTemperatures[i] <= FullMonthTemperatures[sortedList[j]])
+                    {
+                        sortedList.Insert(j, i);
+                        break; 
+                    }
+                    else if (j == sortedList.Count - 1) 
+                    {
+                        sortedList.Insert(j + 1, i);
+                        break; 
+                    }
+                }
+            }
+            return sortedList;
         }
 
-        
+        public void UserStorySix(bool ascending) //Alternative method for user story six. 
+        {
+            List <int> sortedList = SortTemperatures2();
+
+            if (ascending)
+            {
+                for (int i = 0; i < sortedList.Count; i++)
+                {
+                    DisplayDay(sortedList[i]);
+                }
+            }
+            else
+            {
+                for (int i = sortedList.Count - 1; i >= 0; i--)
+                {
+                    DisplayDay(sortedList[i]);
+                }
+            }
+            
+        }
+
+        public void UserStorySeven(int threshold) //Alternative method for user story seven. 
+        {
+            bool valueFound =  false;
+            for (int i = 0; i < FullMonthTemperatures.Count; i++)
+            {
+                if (FullMonthTemperatures[i] > threshold)
+                {
+                    DisplayDay(i);
+                    valueFound = true;
+                }
+            }
+            if (!valueFound)
+            {
+                Console.WriteLine("No temperature above threshold found");
+            }
+        }
+
+
 
         public void ExceedingValue(int temperatureLimit)
         {
@@ -366,8 +427,7 @@ namespace Disa_s_Temperature_Analysis
                 
                 Console.WriteLine($"The most common temperatures in May were {temperatures}, " +
                                   $"each occurring {highestCount} times.");
-            };
-            
+            }
         }
     }
 }

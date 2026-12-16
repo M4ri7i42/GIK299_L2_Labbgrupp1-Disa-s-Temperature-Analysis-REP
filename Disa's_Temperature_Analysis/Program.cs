@@ -1,16 +1,6 @@
-
 using Disa_s_Temperature_Analysis;
 
-
-
-
 Analyzer analyzerTool = new Analyzer();
-
-
-
-
-
-
 
 bool playing = true;
 
@@ -156,15 +146,40 @@ while (playing)
             Console.WriteLine("Session Terminated");
             return;
         
+        case "11":
+            Console.WriteLine("enter 1 or 2");
+            switch (Console.ReadLine()?.Trim())
+            {
+                case "1":
+                    analyzerTool.UserStorySix(true);
+                    break;
+                case "2":
+                    analyzerTool.UserStorySix(false);
+                    break; 
+            }
+            break; 
+        
+        case "12":
+            Console.WriteLine("Enter a threshold value");
+            while (true)
+            {
+                if (int.TryParse(Console.ReadLine(), out var input))
+                {
+                    analyzerTool.UserStorySeven(input);
+                    break; 
+                }
+                else
+                {
+                    Console.WriteLine("Please enter an integer");
+                }
+            }
+            break;
         default:
             Console.Clear();
             Console.WriteLine("Invalid menu option, try again!");
 
             break;
     }
-
-
-
 }
 
 
