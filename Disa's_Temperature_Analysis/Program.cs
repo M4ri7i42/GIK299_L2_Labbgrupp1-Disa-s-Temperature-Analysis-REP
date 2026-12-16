@@ -35,6 +35,8 @@ while (playing)
     {
         case "1":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H"); // Properly makes sure that the terminal is fully cleared
+
             analyzerTool.DisplayList();
 
             Console.WriteLine(); // Empty row
@@ -48,6 +50,8 @@ while (playing)
         
         case "2":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H"); 
+
             analyzerTool.AverageTemperature();
 
             Console.WriteLine(); // Empty row
@@ -59,6 +63,8 @@ while (playing)
         
         case "3":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             analyzerTool.WarmestDay();
 
             Console.WriteLine(); // Empty row
@@ -70,6 +76,8 @@ while (playing)
 
         case "4":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             analyzerTool.ColdestDay();
 
 
@@ -82,6 +90,8 @@ while (playing)
 
         case "5":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             analyzerTool.CalculateMedianValue(); 
             Console.WriteLine();
 
@@ -92,6 +102,8 @@ while (playing)
 
         case "6":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             Console.WriteLine("Temperaturea in cheonological order: ");
             Console.WriteLine(); 
             analyzerTool.ChronologicalOrder();
@@ -103,6 +115,8 @@ while (playing)
 
         case "7":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             Console.WriteLine("Please give a maximum limit of allowed temperatures to be displayed: ");
 
             int userMaxtempLimit_Input = 0;
@@ -127,6 +141,8 @@ while (playing)
 
         case "8":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             analyzerTool.DisplayTemperaturesAroundDay();
             
             Console.WriteLine(); // Empty row
@@ -139,6 +155,8 @@ while (playing)
         case "9":
 
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             analyzerTool.DisplayMostCommonTemperatures();
  
             Console.WriteLine(); // Empty row
@@ -150,6 +168,8 @@ while (playing)
                 
         case "10":
             Console.Clear();
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
+
             playing = false;
             Console.WriteLine("Session Terminated");
             return;

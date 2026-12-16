@@ -149,10 +149,14 @@ namespace Disa_s_Temperature_Analysis
         public void ShowAllTemperatures()
         {
             Console.WriteLine(string.Join(", ", FullMonthTemperatures));
+
+
         }
 
         public void CalculateMedianValue()  
         {
+
+            
             List<int> sortedList = SortTemperatures2();
             float value; 
             if (sortedList.Count % 2 == 0)
