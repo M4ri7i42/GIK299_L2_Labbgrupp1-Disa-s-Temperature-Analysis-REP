@@ -2,9 +2,7 @@ using Disa_s_Temperature_Analysis;
 
 Analyzer analyzerTool = new Analyzer();
 
-
-
-//analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
+analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
 
 
 
@@ -104,9 +102,19 @@ while (playing)
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
-            Console.WriteLine("Temperaturea in cheonological order: ");
-            Console.WriteLine(); 
-            analyzerTool.ChronologicalOrder();
+            Console.WriteLine("Temperatures in chronological order: ");
+            Console.WriteLine();
+
+            Console.WriteLine("Please press {1] for values starting from highest and [2] for starting from the lowest: ");
+
+            int userPreferred_startingDirection;
+            while (!int.TryParse(Console.ReadLine(), out userPreferred_startingDirection) || (userPreferred_startingDirection != 1) && (userPreferred_startingDirection != 2))
+            {
+                Console.Clear();
+                Console.WriteLine("[ERROR] Please press {1] for values starting from highest and [2] for starting from the lowest: ");
+            }
+            analyzerTool.ChronologicalOrder(userPreferred_startingDirection);
+
             Console.WriteLine();
             Console.Write("Press enter to continue: ");
             Console.ReadLine();
