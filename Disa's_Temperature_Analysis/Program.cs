@@ -1,13 +1,11 @@
-
 using Disa_s_Temperature_Analysis;
-
-
-
 
 Analyzer analyzerTool = new Analyzer();
 
 
-analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
+
+//analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
+
 
 
 
@@ -50,7 +48,7 @@ while (playing)
         
         case "2":
             Console.Clear();
-            analyzerTool.MiddleTemperature();
+            analyzerTool.AverageTemperature();
 
             Console.WriteLine(); // Empty row
 
@@ -72,7 +70,7 @@ while (playing)
 
         case "4":
             Console.Clear();
-            analyzerTool.ColdestestDay();
+            analyzerTool.ColdestDay();
 
 
             Console.WriteLine(); // Empty row
@@ -84,16 +82,7 @@ while (playing)
 
         case "5":
             Console.Clear();
-
-            double median = Analyzer.Median(analyzerTool.fullmonthTemperatures);
-            Console.WriteLine("All the temperatures are: "); // Empty row
-            Console.WriteLine(); 
-
-            analyzerTool.ShowAllTemperatures();
-            Console.WriteLine();
-
-            Console.WriteLine($"Median temperature: {median}");
-
+            analyzerTool.CalculateMedianValue(); 
             Console.WriteLine();
 
             Console.Write("Press enter to continue: ");
@@ -114,8 +103,6 @@ while (playing)
 
         case "7":
             Console.Clear();
-
-
             Console.WriteLine("Please give a maximum limit of allowed temperatures to be displayed: ");
 
             int userMaxtempLimit_Input = 0;
@@ -150,8 +137,10 @@ while (playing)
             break;
         
         case "9":
+
+            Console.Clear();
             analyzerTool.DisplayMostCommonTemperatures();
-            
+ 
             Console.WriteLine(); // Empty row
 
             Console.Write("Press enter to continue: ");
@@ -165,15 +154,40 @@ while (playing)
             Console.WriteLine("Session Terminated");
             return;
         
+        //case "11":
+        //    Console.WriteLine("enter 1 or 2");
+        //    switch (Console.ReadLine()?.Trim())
+        //    {
+        //        case "1":
+        //            analyzerTool.UserStorySix(true);
+        //            break;
+        //        case "2":
+        //            analyzerTool.UserStorySix(false);
+        //            break; 
+        //    }
+        //    break; 
+        
+        //case "12":
+        //    Console.WriteLine("Enter a threshold value");
+        //    while (true)
+        //    {
+        //        if (int.TryParse(Console.ReadLine(), out var input))
+        //        {
+        //            analyzerTool.UserStorySeven(input);
+        //            break; 
+        //        }
+        //        else
+        //        {
+        //            Console.WriteLine("Please enter an integer");
+        //        }
+        //    }
+        //    break;
         default:
             Console.Clear();
             Console.WriteLine("Invalid menu option, try again!");
 
             break;
     }
-
-
-
 }
 
 
