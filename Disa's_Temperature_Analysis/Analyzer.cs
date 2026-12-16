@@ -167,14 +167,16 @@ namespace Disa_s_Temperature_Analysis
             Console.WriteLine($"Median temperature: {value:f2}°C");
         }
 
+
         public void ChronologicalOrder()
         {
-            FullMonthTemperatures.Sort();
+            List<int> CopyTemperature = new List<int>(FullMonthTemperatures);
+            CopyTemperature.Sort();
 
-            for(int i = 0; i < FullMonthTemperatures.Count; i++)
+            for (int i = 0; i < CopyTemperature.Count; i++)
             {
-                Console.WriteLine(); 
-                Console.WriteLine($"{FullMonthTemperatures[i]}°C");
+                Console.WriteLine();
+                Console.WriteLine($"{CopyTemperature[i]}°C");
             }
         }
 
@@ -201,8 +203,8 @@ namespace Disa_s_Temperature_Analysis
                 }
             }
             return sortedList;
-        }*/ 
-        
+        }*/
+
         private List<int> SortTemperatures2() //Creates and returns a list of indices sorted by temperature in ascending order.
         {
             List <int> sortedList = [];
