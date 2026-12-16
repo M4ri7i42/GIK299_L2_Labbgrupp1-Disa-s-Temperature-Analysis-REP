@@ -7,7 +7,7 @@ using Disa_s_Temperature_Analysis;
 Analyzer analyzerTool = new Analyzer();
 
 
-
+analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
 
 
 

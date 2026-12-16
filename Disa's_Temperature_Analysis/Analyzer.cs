@@ -14,7 +14,9 @@ namespace Disa_s_Temperature_Analysis
         = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",       "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",   "Monday", "Tuesday", "Wednesday"   ]; // 31 weekdays for the temperature in fullmonthTemperatures
 
         public List<int> fullmonthTemperatures { get; private set; }
-            = [31, 1, 29, 28, -1, 26, 25, 24, 23, 22, 21, 20, -19, 18, -17, 16, 15, 14, -13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 30];
+            = [];
+            
+            
 
 
         public void DisplayList() // Method for displaying the temperature along with weekday and date 
@@ -405,5 +407,19 @@ namespace Disa_s_Temperature_Analysis
             };
             
         }
+
+
+
+        public void RandomTemps_Generator()
+        {
+            Random randomNum = new Random();
+
+            for (int i = 0; i < 31; i++)
+            {
+                fullmonthTemperatures.Add(randomNum.Next(-34, 35));
+            }
+        }
+
+
     }
 }
