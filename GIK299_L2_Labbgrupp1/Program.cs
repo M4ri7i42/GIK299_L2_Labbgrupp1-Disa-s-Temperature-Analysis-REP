@@ -1,4 +1,4 @@
-using Disa_s_Temperature_Analysis;
+﻿using Disa_s_Temperature_Analysis;
 
 Analyzer analyzerTool = new Analyzer();
 
@@ -24,7 +24,7 @@ while (playing)
     Console.WriteLine("(Display the temperature for a given date and two days around it) [8]"); // Where gonna have to make a list with dates for this! (I made it without, 
     Console.WriteLine("(Display the most common temperature of the month) [9]");
     Console.WriteLine("(Exit application) [10]");
-    
+
     Console.WriteLine(); // Creates an empty row
 
     Console.Write("Type here: ");
@@ -43,12 +43,12 @@ while (playing)
             Console.ReadLine();
 
             Console.Clear();
-            
+
             break;
-        
+
         case "2":
             Console.Clear();
-            Console.Write("\x1b[2J\x1b[3J\x1b[H"); 
+            Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
             analyzerTool.AverageTemperature();
 
@@ -58,7 +58,7 @@ while (playing)
             Console.ReadLine();
             Console.Clear();
             break;
-        
+
         case "3":
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
@@ -90,7 +90,7 @@ while (playing)
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
-            analyzerTool.CalculateMedianValue(); 
+            analyzerTool.CalculateMedianValue();
             Console.WriteLine();
 
             Console.Write("Press enter to continue: ");
@@ -152,28 +152,28 @@ while (playing)
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
             analyzerTool.DisplayTemperaturesAroundDay();
-            
+
             Console.WriteLine(); // Empty row
 
             Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
-        
+
         case "9":
 
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
             analyzerTool.DisplayMostCommonTemperatures();
- 
+
             Console.WriteLine(); // Empty row
 
             Console.Write("Press enter to continue: ");
             Console.ReadLine();
             Console.Clear();
             break;
-                
+
         case "10":
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
@@ -181,7 +181,7 @@ while (playing)
             playing = false;
             Console.WriteLine("Session Terminated");
             return;
-        
+
         //case "11":
         //    Console.WriteLine("enter 1 or 2");
         //    switch (Console.ReadLine()?.Trim())
@@ -194,7 +194,7 @@ while (playing)
         //            break; 
         //    }
         //    break; 
-        
+
         //case "12":
         //    Console.WriteLine("Enter a threshold value");
         //    while (true)
