@@ -20,7 +20,7 @@ namespace Disa_s_Temperature_Analysis
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
         ]; // 31 weekdays for the temperature in FullMonthTemperatures
-           // Matches the calendar for weekdays in may month 2026
+           // Matches the calendar for weekdays in May month 2026
 
 
         public int[] FullMonthTemperatures { get; private set; }
@@ -50,7 +50,7 @@ namespace Disa_s_Temperature_Analysis
             {
                 Console.WriteLine($"Combine: {allTemperaturescombined}"); // Print out its current value (starts at 0)
 
-                Console.WriteLine($"Combine + new value = {allTemperaturescombined} + {FullMonthTemperatures[i]}"); // Show its current value and what it's gonna be added with next (Next value from the list)
+                Console.WriteLine($"Combine + new value = {allTemperaturescombined} + {FullMonthTemperatures[i]}"); // Show its current value and what it's going to be added with next (Next value from the list)
 
                 allTemperaturescombined += FullMonthTemperatures[i]; // Adding the new value onto the variable
 
@@ -62,10 +62,10 @@ namespace Disa_s_Temperature_Analysis
 
         }
 
+        
         public void WarmestDay()
         {
-
-
+            
             int highestValue = FullMonthTemperatures[0]; // highest value starts at the first value in the list 'FullMonthTemperatures'
 
             Console.WriteLine($"highestValue: {highestValue}");
@@ -125,14 +125,47 @@ namespace Disa_s_Temperature_Analysis
                 }
             }
         }
+        
+        /* Creates and returns a list of indices sorted by temperature in ascending order. This was created to solve
+        user story 6 before we knew we only had to display the temperature values. (not actually in use by user story 6)
+        
+        By making the list store the original indices instead of the temperature values we can retrieve both the 
+        temperature and the corresponding day. 
+        
+        Example: Lowest temperature happened on May 3rd. sortedList[0] will store the integer 2. The temperature value
+        for that day will be FullMonthTemperatures[sortedList[0]] and the date will be sortedList[0] + 1 */
+        private List<int> SortTemperatureListByIndexValues() 
+        {
+            List<int> sortedList = []; 
+            sortedList.Insert(0, 0); // Sets the first value so we have something to compare against. 
+            
+            // "i" starts at 1 since we already entered the value for i == 0 manually. 
+            for (int i = 1; i < FullMonthTemperatures.Length; i++) 
+            {
+                for (int j = 0; j < sortedList.Count; j++)
+                {
+                    // FullMonthTemperatures[i] is checked against all the values inside sortedList. 
+                    if (FullMonthTemperatures[i] <= FullMonthTemperatures[sortedList[j]])
+                    {
+                        //"i" is always the index of the first list so that is the value we want to add to the new list. 
+                        sortedList.Insert(j, i);
+                        break;
+                    }
+                    // If we find no value greater than the one we are currently checking we enter it last. 
+                    else if (j == sortedList.Count - 1) 
+                    {
+                        sortedList.Insert(j + 1, i);
+                        break;
+                    }
+                }
+            }
+            return sortedList; // Returns the sorted indices. 
+        }
 
-
-
+        
         public void CalculateMedianValue()
         {
-
-
-            List<int> sortedList = SortTemperatures2(); // SortTemperatures2() is another method that has cloned the list labeled 'FullMonthTemperatures'. Here that cloned list is put into a local list specifically for this method
+            List<int> sortedList = SortTemperatureListByIndexValues(); // Creates list and calls a method. Gets a sorted list. 
             float value;
             if (sortedList.Count % 2 == 0) // Proceeds with calculating the median if the list contains an equal amount of items
 
@@ -146,40 +179,14 @@ namespace Disa_s_Temperature_Analysis
             }
             Console.WriteLine($"Median temperature: {value:f2}°C");
         }
-
-
-        private List<int> SortTemperatures2() //Creates and returns a list of indices sorted by temperature in ascending order.
+        
+        
+        public void ChronologicalOrder(int userPreferred_startingDirection) // A method for sorting a list chronologically. 
         {
-            List<int> sortedList = []; // Creates an empty list labeled 'sortedList'
-            sortedList.Insert(0, 0); // Needed?
+            // Copies the temperature list to allow changes to the list without removing functionality from the program. 
+            List<int> CopyTemperature = new List<int>(FullMonthTemperatures); 
 
-            for (int i = 1; i < FullMonthTemperatures.Length; i++) // i starts at 1 to make the dates not start at 1?
-            {
-                for (int j = 0; j < sortedList.Count; j++) // Adds the values over to the new list but sorted...
-                {
-                    if (FullMonthTemperatures[i] <= FullMonthTemperatures[sortedList[j]]) // if a certain value from the old list is lower or equal to a certain value in the new list
-                    {
-                        sortedList.Insert(j, i);
-                        break;
-                    }
-                    else if (j == sortedList.Count - 1) // if all values have been moved over to the new list: (- 1 because we increased it before)
-                    {
-                        sortedList.Insert(j + 1, i);
-                        break;
-                    }
-                }
-            }
-            return sortedList; // Returns the list when method is called upon
-        }
-
-
-
-
-        public void ChronologicalOrder(int userPreferred_startingDirection) // A method for sorting a list chronolically, starting from the lowest value 
-        {
-            List<int> CopyTemperature = new List<int>(FullMonthTemperatures);
-
-            if (userPreferred_startingDirection == 1)
+            if (userPreferred_startingDirection == 1) 
             {
                 CopyTemperature.Sort();
             }
@@ -189,20 +196,13 @@ namespace Disa_s_Temperature_Analysis
                 CopyTemperature.Sort();
                 CopyTemperature.Reverse();
             }
-
-
-
-            for (int i = 0; i < CopyTemperature.Count; i++)
+            
+            for (int i = 0; i < CopyTemperature.Count; i++) 
             {
                 Console.WriteLine();
                 Console.WriteLine($"{CopyTemperature[i]}°C");
             }
         }
-
-
-
-
-
 
 
         public void ExceedingValue(int temperatureLimit)
@@ -245,10 +245,7 @@ namespace Disa_s_Temperature_Analysis
                 Console.WriteLine("Nothing was found within those limits");
             }
         }
-
-
-
-
+        
 
         public void DisplayTemperaturesAroundDay()
         {
@@ -270,8 +267,6 @@ namespace Disa_s_Temperature_Analysis
                               "the previous day, and the following day.");
 
                 }
-
-
             }
             int index = day - 1; //Hade kunnat använda "day" bara men skapar denna för att lättare ha koll på index. 
             if (day > 1) //Är day = 1 vill vi inte anropa metoden för att skriva ut värden, kontrollerar det här. 
@@ -295,28 +290,20 @@ namespace Disa_s_Temperature_Analysis
             }
         }
 
-        private void DisplayDay(int index) //Denna metod är bara till för att skriva ut värden för metod 8.  
-        {
-            //Skapar dessa variabler för att WriteLine raden ska bli kortare. 
-            int temperature = FullMonthTemperatures[index];
-            string weekday = FullMonthWeekdays[index];
-
-            Console.WriteLine($"Date: {index + 1}/05-2026, Temperature: {temperature}°C Weekday: {weekday}");
-        }
-
+        
         public void DisplayMostCommonTemperatures()
         {
             //Skapar en tom lista som kan spara ner temperatur värden när vi matchar en temperatur med en annan. 
             List<int> mostCommonTemp = [];
             int highestCount = 0; //Denna variabel sparar ner hur många gånger den inre for loopen matchar värden. 
 
-            //2st loopar som går igenom listan "fullmonthTemperatures". Den inre loopen jämför värden 961 gånger. 
+            //2st loopar som går igenom listan "FullMonthTemperatures". Den inre loopen jämför värden 961 gånger. 
             for (int i = 0; i < FullMonthTemperatures.Length; i++)
             {
                 int currentTemperature = FullMonthTemperatures[i];
                 int tempMatch = 0;
-                /*Här sätter vi värdet på variabeln currentTemperature till värdet i "fullmonthTemperatures[i]".
-                Därefter kontrollerar vi om detta värdet finns på flera ställen i listan "fullmonthTemperatures".*/
+                /*Här sätter vi värdet på variabeln currentTemperature till värdet i "FullMonthTemperatures[i]".
+                Därefter kontrollerar vi om detta värdet finns på flera ställen i listan "FullMonthTemperatures".*/
                 for (int j = 0; j < FullMonthTemperatures.Length; j++)
                 {
                     if (currentTemperature == FullMonthTemperatures[j])
@@ -359,8 +346,17 @@ namespace Disa_s_Temperature_Analysis
                                   $"each occurring {highestCount} times.");
             }
         }
+        
+        
+        private void DisplayDay(int index) //Denna metod anropas när man vill skriva ut värden för en specifik dag. 
+        {
+            //Skapar dessa variabler för att WriteLine raden ska bli kortare. 
+            int temperature = FullMonthTemperatures[index];
+            string weekday = FullMonthWeekdays[index];
 
-
+            Console.WriteLine($"Date: {index + 1}/05-2026, Temperature: {temperature}°C Weekday: {weekday}");
+        }
+        
 
         public void RandomTemps_Generator() // Generates random values for the temperatures throughout the month
         {
@@ -372,10 +368,7 @@ namespace Disa_s_Temperature_Analysis
             }
         }
 
-
-
-
-
+        
         public override string ToString()
         {
             return ($"{FullMonthTemperatures}");

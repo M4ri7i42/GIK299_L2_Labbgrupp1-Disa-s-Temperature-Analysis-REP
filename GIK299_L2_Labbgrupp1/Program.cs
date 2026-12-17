@@ -4,10 +4,6 @@ Analyzer analyzerTool = new Analyzer();
 
 analyzerTool.RandomTemps_Generator(); // Generates 31 new and random temperatures everytime the application is started up
 
-
-
-
-
 bool playing = true;
 
 while (playing)
@@ -21,7 +17,7 @@ while (playing)
     Console.WriteLine("(Display the median value of the month) [5]");
     Console.WriteLine("(Display the warmest to coldest day chronologically) [6]");
     Console.WriteLine("(Display the days exceeding a given temperature) [7]");
-    Console.WriteLine("(Display the temperature for a given date and two days around it) [8]"); // Where gonna have to make a list with dates for this! (I made it without, 
+    Console.WriteLine("(Display the temperature for a given date and two days around it) [8]");
     Console.WriteLine("(Display the most common temperature of the month) [9]");
     Console.WriteLine("(Exit application) [10]");
 
@@ -105,13 +101,13 @@ while (playing)
             Console.WriteLine("Temperatures in chronological order: ");
             Console.WriteLine();
 
-            Console.WriteLine("Please press {1] for values starting from highest and [2] for starting from the lowest: ");
+            Console.WriteLine("Please press {2] for values starting from highest and [1] for starting from the lowest: ");
 
             int userPreferred_startingDirection;
             while (!int.TryParse(Console.ReadLine(), out userPreferred_startingDirection) || (userPreferred_startingDirection != 1) && (userPreferred_startingDirection != 2))
             {
                 Console.Clear();
-                Console.WriteLine("[ERROR] Please press {1] for values starting from highest and [2] for starting from the lowest: ");
+                Console.WriteLine("[ERROR] Please press {2] for values starting from highest and [1] for starting from the lowest: ");
             }
             analyzerTool.ChronologicalOrder(userPreferred_startingDirection);
 
@@ -161,7 +157,6 @@ while (playing)
             break;
 
         case "9":
-
             Console.Clear();
             Console.Write("\x1b[2J\x1b[3J\x1b[H");
 
@@ -180,36 +175,8 @@ while (playing)
 
             playing = false;
             Console.WriteLine("Session Terminated");
-            return;
-
-        //case "11":
-        //    Console.WriteLine("enter 1 or 2");
-        //    switch (Console.ReadLine()?.Trim())
-        //    {
-        //        case "1":
-        //            analyzerTool.UserStorySix(true);
-        //            break;
-        //        case "2":
-        //            analyzerTool.UserStorySix(false);
-        //            break; 
-        //    }
-        //    break; 
-
-        //case "12":
-        //    Console.WriteLine("Enter a threshold value");
-        //    while (true)
-        //    {
-        //        if (int.TryParse(Console.ReadLine(), out var input))
-        //        {
-        //            analyzerTool.UserStorySeven(input);
-        //            break; 
-        //        }
-        //        else
-        //        {
-        //            Console.WriteLine("Please enter an integer");
-        //        }
-        //    }
-        //    break;
+            break;
+        
         default:
             Console.Clear();
             Console.WriteLine("Invalid menu option, try again!");
