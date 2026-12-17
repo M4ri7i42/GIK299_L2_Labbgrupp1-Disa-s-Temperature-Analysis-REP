@@ -1,7 +1,7 @@
 Contributors
 - M4ri7i42 --> h26mengs
-- Magnusson-M -->
-- Nasrullah-5 -->
+- Magnusson-M --> h26mmagn
+- Nasrullah-5 --> h26naalh
 
 
 
